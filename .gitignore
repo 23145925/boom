@@ -1,0 +1,10 @@
+# Python 缓存
+__pycache__/
+
+# 数据和结果 (通常不放进代码库)
+data/
+output/
+save_near_index/
+
+# 其他项目文件夹
+scrna-batch-effect-v1-yan/
