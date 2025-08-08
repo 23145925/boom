@@ -1,0 +1,63 @@
+# /config.yml
+# --- 针对 hcc1395_multicenter/Immune_ALL_human.h5ad 数据集的配置 ---
+
+# 模型参数
+model:
+  class_path: model2.DMTEVT_model
+  init_args:
+    num_input_dim: 100
+    lr: 0.0005
+    nu_lat: 0.005
+    nu_emb: 0.005
+    exaggeration_lat: 4.0
+    exaggeration_emb: 4.0
+    T_hidden_size: 512
+    T_num_layers: 3
+    num_use_moe: 2
+
+# 数据模块参数
+data:
+  class_path: datamodule2.SingleModalityDataModule
+  init_args:
+    # --- 已更新为您的数据集的绝对路径 ---
+    raw_data_file_path: "/root/yxc/Harmony_HDTree/dmtme4cellmerge/try2/data/hcc1395_multicenter/Immune_ALL_human.h5ad"
+    
+    # --- 根据您的数据元信息设定 ---
+    batch_key: "batch"
+    label_key: "final_annotation"
+    
+    # --- 为保留批次效应而优化的参数 ---
+    pca_dim: 100
+    min_genes: 50
+    min_counts: 100
+    max_counts: 200000
+    mt_percent_threshold: 40.0
+    min_cells_for_genes: 3
+    hvg_n_top_genes: 5000
+    skip_scaling: true
+    normalization_target: 1000000
+
+    # --- 训练和加载参数 ---
+    batch_size: 128
+    K: 20
+    use_cache: true
+    num_workers: 4
+
+# 训练器参数
+trainer:
+  accelerator: gpu
+  devices: 1
+  max_epochs: 100
+  precision: "16-mixed"
+  gradient_clip_val: 0.5
+  accumulate_grad_batches: 2
+  check_val_every_n_epoch: 5
+
+  logger:
+    class_path: lightning.pytorch.loggers.TensorBoardLogger
+    init_args:
+      save_dir: "output"
+      name: "immune_all_human_experiment"
+
+# 全局随机种子
+seed_everything: 42
